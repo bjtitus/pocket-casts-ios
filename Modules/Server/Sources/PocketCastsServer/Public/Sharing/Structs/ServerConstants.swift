@@ -71,6 +71,11 @@ public enum ServerConstants {
         public static let serverError = 500
         public static let badRequest = 400
         public static let conflict = 409
+
+        /// Returned by ApiBaseTask when a network error occurs (timeout, no connection, etc.)
+        /// and no HTTP response is received. Distinct from `serverError` (500) which is a real
+        /// server response.
+        public static let networkError = -1
     }
 
     public enum HttpHeaders {

@@ -54,7 +54,7 @@ class ApiBaseTask: Operation {
             request.httpBody = data
 
             let (responseData, response) = try urlConnection.sendSynchronousRequest(with: request)
-            guard let httpResponse = response as? HTTPURLResponse else { return (nil, ServerConstants.HttpConstants.serverError) }
+            guard let httpResponse = response as? HTTPURLResponse else { return (nil, ServerConstants.HttpConstants.networkError) }
             if httpResponse.statusCode == ServerConstants.HttpConstants.unauthorized {
                 if retryOnUnauthorized, let newToken = tokenHelper.acquireToken() {
                     FileLog.shared.addMessage("ApiBaseTask: Retrying 401 unauthorized POST to \(url)")
@@ -72,7 +72,7 @@ class ApiBaseTask: Operation {
             logFailure(method: method, url: url, error: error)
         }
 
-        return (nil, ServerConstants.HttpConstants.serverError)
+        return (nil, ServerConstants.HttpConstants.networkError)
     }
 
     func getToServer(url: String, token: String, customHeaders: [String: String]? = nil) -> (Data?, HTTPURLResponse?) {
@@ -120,7 +120,7 @@ class ApiBaseTask: Operation {
             request.httpBody = data
 
             let (responseData, response) = try urlConnection.sendSynchronousRequest(with: request)
-            guard let httpResponse = response as? HTTPURLResponse else { return (nil, ServerConstants.HttpConstants.serverError) }
+            guard let httpResponse = response as? HTTPURLResponse else { return (nil, ServerConstants.HttpConstants.networkError) }
             if httpResponse.statusCode == ServerConstants.HttpConstants.unauthorized {
                 // our token may have expired, remove it so next time a sync happens we'll acquire a new one
                 KeychainHelper.removeKey(ServerConstants.Values.syncingV2TokenKey)
@@ -133,7 +133,7 @@ class ApiBaseTask: Operation {
             logFailure(method: method, url: url.absoluteString, error: error)
         }
 
-        return (nil, ServerConstants.HttpConstants.serverError)
+        return (nil, ServerConstants.HttpConstants.networkError)
     }
 
     func formatDate(_ date: Date?) -> String {
